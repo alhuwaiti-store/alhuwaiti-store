@@ -228,7 +228,6 @@
             <div class="bg-black/60 p-5 rounded-2xl border border-gray-800 space-y-2 text-center">
                 <p class="text-xs text-gray-400">رصيد الكاش باك الحالي</p>
                 <p id="cashback-exact-val" class="text-2xl font-bold text-emerald-400">0.00 EGP</p>
-                <p class="text-xs text-gray-500">نسبة الكاش باك المحددة مبدئياً: 0.25%</p>
             </div>
         </div>
 
@@ -755,7 +754,7 @@
 
     function buildOrderTelegramPayload(acc, reqId, orderItems, subtotal, shippingFee, grandTotal) {
         const lines = orderItems.map((it, idx) =>
-            `${idx + 1}. اللعبة: *${it.game}* | الباقة: *${it.name}* | ID: \`${it.id}\` (${it.playerName || 'غير محدد'}) | السعر: ${it.price} EGP`
+            `${idx + 1}. اللعبة: *${it.game}* | الباقة: *${it.name}* | ID: \`${it.id}\` | السعر: ${it.price} EGP`
         ).join('\n');
 
         const message =
@@ -1100,7 +1099,7 @@
                 } else {
                     nameDisplay.innerText = "❌ الآيدي غير صحيح";
                     nameDisplay.style.color = "#e74c3c";
-                    lastFetchedName = "غير معروف";
+                    lastFetchedName = "";
                 }
             } catch (e) { nameDisplay.innerText = ""; }
         } else { nameDisplay.innerText = ""; lastFetchedName = ""; }
@@ -1154,7 +1153,7 @@
     function addToCart(name, price) {
         const id = document.getElementById('player-id').value.trim();
         if(!id) return alert('يرجى إدخال ID اللاعب أولاً');
-        cart.push({ game: activeGame, name, price, id, playerName: lastFetchedName || "غير محدد" });
+        cart.push({ game: activeGame, name, price, id, playerName: lastFetchedName || "" });
         updateCartCount();
         renderCart();
         updateFloatingCartButton();
@@ -1169,7 +1168,7 @@
 
         cart.forEach((item, index) => {
             const p = Math.round(item.price * rates[currentCurrency]);
-            container.innerHTML += `<div class="bg-black/50 p-4 rounded-xl border border-gray-800 relative"><i class="fas fa-trash-can absolute left-4 top-1/2 -translate-y-1/2 text-red-600 cursor-pointer" onclick="removeItem(${index})"></i><p class="text-sm font-bold">${item.name}</p><p class="text-[10px] text-gray-500">ID: ${item.id} (${item.playerName})</p><p class="gold-text text-sm font-bold mt-1">${p} ${currentCurrency}</p></div>`;
+            container.innerHTML += `<div class="bg-black/50 p-4 rounded-xl border border-gray-800 relative"><i class="fas fa-trash-can absolute left-4 top-1/2 -translate-y-1/2 text-red-600 cursor-pointer" onclick="removeItem(${index})"></i><p class="text-sm font-bold">${item.name}</p><p class="text-[10px] text-gray-500">ID: ${item.id}</p><p class="gold-text text-sm font-bold mt-1">${p} ${currentCurrency}</p></div>`;
         });
         document.getElementById('subtotal').innerText = `${Math.round(subtotal * rates[currentCurrency])} ${currentCurrency}`;
         document.getElementById('shipping-fee-display').innerText = `${Math.round(shippingFee * rates[currentCurrency])} ${currentCurrency}`;
