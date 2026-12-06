@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>متجر الحويطي | شحن الألعاب</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap');
@@ -21,7 +20,6 @@
         .cart-sidebar.active { left: 0; }
         .loading-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 2000; flex-direction: column; align-items: center; justify-content: center; }
         .floating-cart-btn { position: fixed; bottom: 20px; left: 20px; z-index: 950; box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35); }
-        .toast { position: fixed; bottom: 80px; right: 20px; background: #1a1a1a; border-right: 4px solid #d4af37; padding: 14px 18px; border-radius: 10px; display: none; z-index: 3000; box-shadow: 0 4px 15px rgba(0,0,0,0.6); max-width: 85vw; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     </style>
@@ -46,10 +44,6 @@
             <i class="fab fa-whatsapp"></i> الدعم الفني
         </a>
 
-        <a href="https://t.me/elhwitiy" target="_blank" class="bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 shrink-0">
-            <i class="fab fa-telegram-plane"></i> تليجرام
-        </a>
-
         <select id="currency" onchange="updateCurrency()" class="bg-black border border-gray-700 text-xs sm:text-sm rounded-xl px-2 py-1 shrink-0">
             <option value="EGP">EGP</option><option value="SAR">SAR</option><option value="USD">USD</option>
         </select>
@@ -62,7 +56,6 @@
 </nav>
 
 <main id="app" class="p-3 sm:p-4 md:p-8 max-w-6xl mx-auto w-full">
-    <!-- قسم الرصيد والحسابات وبوابة شحناوي -->
     <div id="balance-view" class="hidden w-full max-w-xl mx-auto">
         <div id="account-auth-box" class="glass-card p-4 sm:p-6 rounded-3xl">
             <button onclick="showHomeView()" class="mb-5 text-gray-400 hover:text-white flex items-center gap-2 text-xs">
@@ -180,7 +173,7 @@
                     <option value="et_cash">اتصالات كاش (011xxxxxxxx)</option>
                 </select>
                 <p id="ewallet-instruction-hint" class="text-xs font-bold text-yellow-400">
-                    اطلب الكود *9*1# على هاتفك واكتب الرقم السري لمحفظتك لتأكيد السحب خلال المهلة المحددة.
+                    اطلب الكود *9*1# على هاتفك واكتب الرقم السري لمحفظتك لتأكيد السحب خلال 60 ثانية.
                 </p>
             </div>
 
@@ -279,7 +272,6 @@
         </div>
     </div>
 
-    <!-- الصفحة الرئيسية -->
     <div id="home-view">
         <h2 class="text-center text-xl sm:text-2xl md:text-3xl font-bold mb-8">بوابتك لشحن الألعاب المعتمدة ⚡</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-8">
@@ -294,14 +286,8 @@
             <div class="glass-card p-4 sm:p-6 rounded-2xl text-center coming-soon"><i class="fas fa-fire text-3xl sm:text-4xl mb-3 sm:mb-4 gold-text"></i><h3 class="font-bold text-sm sm:text-base">فري فاير</h3></div>
             <div class="glass-card p-4 sm:p-6 rounded-2xl text-center coming-soon"><i class="fab fa-tiktok text-3xl sm:text-4xl mb-3 sm:mb-4 gold-text"></i><h3 class="font-bold text-sm sm:text-base">تيك توك</h3></div>
         </div>
-
-        <div class="mt-16">
-            <h3 class="text-xl font-bold mb-6 text-center italic">آراء عملائنا ⭐</h3>
-            <div id="review-slider" class="flex gap-4 overflow-x-auto pb-6 no-scrollbar"></div>
-        </div>
     </div>
 
-    <!-- صفحة اللعبة -->
     <div id="game-view" class="hidden">
         <button onclick="goBack()" class="mb-6 text-gray-400 hover:text-white flex items-center gap-2"><i class="fas fa-arrow-right"></i> العودة</button>
         <div class="mb-8">
@@ -320,9 +306,8 @@
         </div>
     </div>
 
-    <!-- صفحة إتمام الطلب (الرصيد + التحويل اليدوي وتليجرام) -->
     <div id="checkout-view" class="hidden max-w-lg mx-auto bg-gray-900/50 p-4 sm:p-6 rounded-3xl border border-gray-800 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-center gold-text">إتمام الشحن</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-center gold-text">إتمام الشحن من الرصيد</h2>
 
         <div class="bg-black/60 p-4 rounded-2xl border border-gray-800 space-y-2 text-sm">
             <div class="flex justify-between text-gray-300">
@@ -334,7 +319,7 @@
                 <span id="checkout-subtotal-val" class="font-bold text-white">0.00 EGP</span>
             </div>
             <div class="flex justify-between text-gray-400">
-                <span>رسوم خدمة / شحن:</span>
+                <span>رسوم شحن:</span>
                 <span id="checkout-fee-val" class="font-bold text-yellow-400">0.00 EGP</span>
             </div>
             <div class="flex justify-between text-base font-bold gold-text pt-2 border-t border-gray-800">
@@ -343,43 +328,11 @@
             </div>
         </div>
 
-        <!-- خيار الدفع من الرصيد -->
-        <div class="bg-black/40 p-4 rounded-2xl border border-yellow-600/30 space-y-3">
-            <p class="text-xs font-bold text-yellow-400">أولاً: الدفع الفوري من رصيد الحساب</p>
-            <div id="checkout-balance-warning" class="text-xs font-bold text-red-400 min-h-[16px]"></div>
-            <button onclick="processPayment()" class="w-full gold-bg text-black font-extrabold py-3.5 rounded-xl text-sm">
-                تأكيد الشحن من الرصيد ⚡
-            </button>
-        </div>
+        <div id="checkout-balance-warning" class="text-xs font-bold text-red-400 min-h-[20px]"></div>
 
-        <!-- خيار التحويل اليدوي مع فحص المحفظة والوصل وإرسال تليجرام -->
-        <div class="bg-black/40 p-4 rounded-2xl border border-gray-800 space-y-4">
-            <p class="text-xs font-bold text-gray-300">أو: تحويل يدوي وتأكيد عبر الوصل وتليجرام</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="bg-black/60 p-3 rounded-xl border-r-4 border-yellow-600">
-                    <p class="text-gray-400">فودافون كاش</p>
-                    <p class="font-bold text-sm mt-0.5 select-all">01016594873</p>
-                </div>
-                <div class="bg-black/60 p-3 rounded-xl border-r-4 border-blue-500">
-                    <p class="text-gray-400">إنستاباي (Instapay)</p>
-                    <p class="font-bold text-sm mt-0.5 select-all">01016951659</p>
-                </div>
-            </div>
-
-            <div>
-                <label class="block mb-1.5 text-xs font-bold">رقم محفظتك (11 رقم بالظبط):</label>
-                <input type="number" id="sender-wallet" placeholder="010XXXXXXXX" class="w-full bg-black border border-gray-700 p-3 rounded-xl text-sm outline-none focus:border-yellow-600">
-            </div>
-
-            <div>
-                <label class="block mb-1.5 text-xs font-bold">ارفع صورة الوصل (اسكرين شوت):</label>
-                <input type="file" id="receipt-upload" accept="image/*" class="w-full bg-gray-800 p-2.5 rounded-xl text-xs">
-            </div>
-
-            <button onclick="processManualReceiptPayment()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3.5 rounded-xl text-sm">
-                تحقق من الوصل وإرسال لتليجرام 📨
-            </button>
-        </div>
+        <button onclick="processPayment()" class="w-full gold-bg text-black font-extrabold py-4 rounded-2xl text-base">
+            تأكيد الشحن من الرصيد ⚡
+        </button>
     </div>
 </main>
 
@@ -395,7 +348,7 @@
     <div id="cart-items" class="flex-grow overflow-y-auto space-y-4"></div>
     <div class="mt-8 border-t border-gray-800 pt-6">
         <div class="flex justify-between text-gray-400 mb-2"><p>إجمالي الباقات:</p><p id="subtotal">0</p></div>
-        <div class="flex justify-between text-gray-400 mb-2"><p>رسوم خدمة / شحن:</p><p id="shipping-fee-display">0</p></div>
+        <div class="flex justify-between text-gray-400 mb-4"><p>رسوم شحن:</p><p id="shipping-fee-display">0</p></div>
         <div class="flex justify-between font-bold text-2xl gold-text mb-6"><p>الإجمالي:</p><p id="total-price">0</p></div>
         <button onclick="goToCheckout()" class="w-full bg-white text-black font-extrabold py-4 rounded-xl">متابعة الدفع</button>
     </div>
@@ -407,19 +360,12 @@
     <div class="w-64 bg-gray-900 h-1.5 rounded-full mt-8 overflow-hidden"><div id="progress-bar" class="bg-yellow-600 h-full w-2/3 animate-pulse transition-all duration-300"></div></div>
 </div>
 
-<div id="toast" class="toast font-bold text-sm"></div>
-
 <script>
     const SHA7NAWY_PUBLIC_KEY = "gnDT9ylUrq9a8HaAcPGmqou1IuG3QJUG4O6KxsqobYiWlJRSUFjQlD4BGe62bSu3Vaons2VIjgDlCjkUCQFVpe9VbUk3cTyouBa5";
     const SHA7NAWY_BASE_URL = "https://gate.sha7nawy.com/api/v2";
     const SHA7NAWY_APP_NAME = "HuwaitiStore";
     const GATEWAY_TIMEOUT_SECONDS = 60;
     const workerUrl = "https://bitter-firefly-cebb.a71760670.workers.dev/";
-
-    const TELEGRAM_TOKEN = "7910485456:AAG6S3jIxrFGBIDc4DIYwTrksMnrebxQ808";
-    const CHAT_IDS = ["6315356122", "5513148876"];
-    const TELEGRAM_REDIRECT_URL = "https://t.me/elhwitiy";
-    const MANUAL_SERVICE_FEE_EGP = 10;
 
     const GATEWAY_APPROVED_KEYWORD = "تم الشحن";
     const CASHBACK_RATE = 0.0025;
@@ -434,9 +380,6 @@
     const rates = { EGP: 1, SAR: 0.08, USD: 0.02 };
     let activeGame = '';
     let lastFetchedName = "";
-
-    const users = ["أحمد محمود", "مصطفى كامل", "سارة علي", "إسلام الجارحي", "محمد الشناوي", "خالد يوسف", "زياد حاتم", "هشام محمد", "نادر المصري", "يحيى زكريا", "ياسين عبده", "هشام فوزي", "عمر خالد", "عبدالرحمن السيد", "مينا عطية", "كريم جمال", "سامح صبري", "وائل جلال", "أميرة حسن", "فاطمة الزهراء"];
-    const reviewTexts = ["أسرع شحن في مصر والله", "ثقة جداً والشدات وصلت في دقايق", "أرخص سعر جوهر لودو لقيته", "الخدمة ممتازة والتعامل محترم", "كنت خايف في الأول بس طلعوا رجالة", "دايماً بشحن من هنا والأسعار توب"];
 
     const balanceScreens = [
         'account-auth-box',
@@ -462,39 +405,12 @@
 
     let storeDb = JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '{"currentUserId": null, "accounts": {}, "ledger": []}');
 
-    function initReviews() {
-        const slider = document.getElementById('review-slider');
-        if (!slider) return;
-        slider.innerHTML = '';
-        for (let i = 0; i < 40; i++) {
-            const name = users[Math.floor(Math.random() * users.length)];
-            const text = reviewTexts[Math.floor(Math.random() * reviewTexts.length)];
-            slider.innerHTML += `<div class="min-w-[280px] glass-card p-5 rounded-2xl"><div class='text-yellow-500 mb-3 text-sm'>★★★★★</div><p class='text-sm mb-4'>${text}</p><p class='text-xs font-bold gold-text'>${name}</p></div>`;
-        }
-    }
-
-    function showToast() {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        const name = users[Math.floor(Math.random() * users.length)];
-        const all = [...packages.pubg, ...packages.yalla.gems, ...packages.yalla.gold, ...packages.yalla.vip];
-        const pkg = all[Math.floor(Math.random() * all.length)].name;
-        toast.innerHTML = `✅ <span class="gold-text">${name}</span> شحن <span class="gold-text">${pkg}</span> بنجاح!`;
-        toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 4000);
-    }
-
     function getCartSubtotalEgp() {
         return +cart.reduce((sum, i) => sum + Number(i.price || 0), 0).toFixed(2);
     }
 
     function getOrderShippingFeeEgp(subtotal = getCartSubtotalEgp()) {
-        if (!cart.length) return 0;
-        const acc = storeDb.currentUserId ? storeDb.accounts[storeDb.currentUserId] : null;
-        if (acc && Number(acc.balance) >= +(subtotal + +(subtotal * ORDER_SHIPPING_FEE_RATE).toFixed(2)).toFixed(2)) {
-            return +(subtotal * ORDER_SHIPPING_FEE_RATE).toFixed(2);
-        }
-        return MANUAL_SERVICE_FEE_EGP;
+        return +(subtotal * ORDER_SHIPPING_FEE_RATE).toFixed(2);
     }
 
     function getOrderGrandTotalEgp(subtotal = getCartSubtotalEgp()) {
@@ -1229,37 +1145,7 @@
         updateFloatingCartButton();
     }
 
-    async function sendOrderToTelegram(wallet, file, methodLabel, totalEgp) {
-        const acc = storeDb.currentUserId ? storeDb.accounts[storeDb.currentUserId] : null;
-        let msg = `🔔 *طلب شحن جديد - متجر الحويطي*\n\n`;
-        if (acc) msg += `👤 الحساب: ${acc.username} (${acc.userId})\n`;
-        cart.forEach(i => msg += `🎮 اللعبة: ${i.game}\n📦 الباقة: ${i.name}\n🆔 ID: ${i.id} (${i.playerName || 'غير محدد'})\n------------------\n`);
-        msg += `💰 الإجمالي: ${totalEgp} EGP\n💳 طريقة التأكيد: ${methodLabel}\n📱 محفظة العميل: ${wallet || 'دفع من الرصيد'}\n🛡️ الحالة: تم التحقق بنجاح ✅`;
-
-        for (let chatID of CHAT_IDS) {
-            try {
-                await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: chatID, text: msg, parse_mode: 'Markdown' })
-                });
-
-                if (file) {
-                    const formData = new FormData();
-                    formData.append('chat_id', chatID);
-                    formData.append('photo', file);
-                    await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto`, {
-                        method: 'POST',
-                        body: formData
-                    });
-                }
-            } catch (error) {
-                console.error('Error sending to Telegram ID:', chatID, error);
-            }
-        }
-    }
-
-    async function processPayment() {
+    function processPayment() {
         const warnBox = document.getElementById('checkout-balance-warning');
         warnBox.innerText = '';
 
@@ -1275,11 +1161,11 @@
         }
 
         const subtotal = getCartSubtotalEgp();
-        const shippingFee = +(subtotal * ORDER_SHIPPING_FEE_RATE).toFixed(2);
-        const grandTotal = +(subtotal + shippingFee).toFixed(2);
+        const shippingFee = getOrderShippingFeeEgp(subtotal);
+        const grandTotal = getOrderGrandTotalEgp(subtotal);
 
         if (Number(acc.balance) < grandTotal) {
-            warnBox.innerText = 'يرجى إضافة رصيد أو استخدام التحويل اليدوي بالأسفل';
+            warnBox.innerText = 'يرجى إضافة رصيد';
             return;
         }
 
@@ -1302,54 +1188,12 @@
             time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
         });
 
-        await sendOrderToTelegram('', null, 'رصيد الحساب الداخلي', grandTotal);
-
         cart = [];
         updateCartCount();
         renderCart();
         saveStoreDb(true);
         document.getElementById('gateway-approved-title').innerText = GATEWAY_APPROVED_KEYWORD;
         openBalanceScreen('screen-gateway-approved');
-    }
-
-    function processManualReceiptPayment() {
-        const wallet = document.getElementById('sender-wallet').value.trim();
-        const file = document.getElementById('receipt-upload').files[0];
-
-        if (!cart.length) return alert('السلة فارغة!');
-        if (wallet.length !== 11) return alert('❌ رقم المحفظة يجب أن يكون 11 رقم بالضبط!');
-        if (!file) return alert('يرجى رفع صورة الوصل');
-
-        const subtotal = getCartSubtotalEgp();
-        const grandTotal = +(subtotal + MANUAL_SERVICE_FEE_EGP).toFixed(2);
-
-        document.getElementById('loading-text').innerText = 'جاري مراجعة بيانات التحويل والوصل...';
-        document.getElementById('loading-screen').style.display = 'flex';
-        let prog = 0;
-
-        const interval = setInterval(() => {
-            prog += 2;
-            document.getElementById('progress-bar').style.width = prog + '%';
-            if (prog >= 100) {
-                clearInterval(interval);
-                Tesseract.recognize(file, 'eng+ara').then(async ({ data: { text } }) => {
-                    if (text.includes('01016594873') || text.includes('01016951659')) {
-                        await sendOrderToTelegram(wallet, file, 'تحويل يدوي + قراءة وصل', grandTotal);
-                        document.getElementById('loading-screen').style.display = 'none';
-                        cart = [];
-                        updateCartCount();
-                        renderCart();
-                        window.location.href = TELEGRAM_REDIRECT_URL;
-                    } else {
-                        document.getElementById('loading-screen').style.display = 'none';
-                        alert('❌ فشل التحقق: البيانات غير مطابقة.');
-                    }
-                }).catch(() => {
-                    document.getElementById('loading-screen').style.display = 'none';
-                    alert('❌ حدث خطأ أثناء قراءة صورة الوصل، أعد المحاولة.');
-                });
-            }
-        }, 70);
     }
 
     function toggleCart(s) { document.getElementById('cart-sidebar').classList.toggle('active', s); if(s) window.history.pushState({view: 'cart'}, ''); }
@@ -1368,12 +1212,7 @@
     }
     function removeItem(i) { cart.splice(i, 1); renderCart(); updateCartCount(); refreshBalanceView(false); }
 
-    window.onload = function() {
-        initReviews();
-        handleBackNavigation();
-        refreshBalanceView(true);
-        setInterval(showToast, 6000);
-    };
+    window.onload = function() { handleBackNavigation(); refreshBalanceView(true); };
 </script>
 </body>
 </html>
